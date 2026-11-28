@@ -1,10 +1,10 @@
 const userModel = require("../models/userSchema");
 const roleModel = require("../models/roleModel");
 
+
 const rolesAssignToUser = async (req, res) => {
     try {
-
-        const { userId, roles } = req.body;
+        const { userId, roles, department } = req.body;
 
         const user = await userModel.findById(userId);
 
@@ -26,11 +26,36 @@ const rolesAssignToUser = async (req, res) => {
             });
         }
 
-        roles.forEach((id) => {
-            if (!user.roles.includes(id)) {
-                user.roles.push(id);
+        const isDeptController = roleData.some(
+            role => role.roleName === "Department Controller"
+        );
+
+        if (isDeptController) {
+            if (!department) {
+                return res.status(400).json({
+                    message: "Department is required!",
+                    success: false
+                });
             }
-        });
+
+            const DepartmentModel = require("../models/departmentModel");
+
+            const departmentData = await DepartmentModel.findById(department);
+
+            if (!departmentData) {
+                return res.status(400).json({
+                    message: "Invalid Department!",
+                    success: false
+                });
+            }
+
+            user.department = department;
+        }
+        else {
+            user.department = null;
+        }
+
+        user.roles = roles;
 
         await user.save();
 
@@ -42,11 +67,33 @@ const rolesAssignToUser = async (req, res) => {
     }
     catch (error) {
         console.log(error);
+
         res.status(500).json({
             message: "Server error",
             success: false
         });
     }
-}
+};
 
-module.exports = { rolesAssignToUser };
+
+const getAllUsers = async (req, res) => {
+    try {
+        const users = await userModel.find()
+            .populate("roles", "roleName");
+
+        res.status(200).json({
+            success: true,
+            users
+        });
+
+    } catch (error) {
+        console.log(error);
+
+        res.status(500).json({
+            message: "Server error",
+            success: false
+        });
+    }
+};
+
+module.exports = { rolesAssignToUser, getAllUsers };

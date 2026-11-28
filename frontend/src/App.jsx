@@ -1,3 +1,5 @@
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 import { Routes, Route } from "react-router-dom";
 import Navbar from "./component/navbar";
 import Footer from "./component/footer";
@@ -22,6 +24,18 @@ import EditStudent from "./component/DashboardComponent/editStudent";
 import TeacherManagement from "./component/DashboardComponent/teacherManagement";
 import AddTeacher from "./component/DashboardComponent/addTeacher";
 import EditTeacher from "./component/DashboardComponent/editTeacher";
+import CourseAssignment from "./component/DashboardComponent/courseAssignmentManagement";
+import AddCourseAssignment from "./component/DashboardComponent/addCrsAssignment";
+import EditCourseAssignment from "./component/DashboardComponent/editCrsAssignment";
+import UserManagement from "./component/DashboardComponent/userManagement";
+import RoleManagement from "./component/DashboardComponent/roleManagement";
+import TeacherAssignedCourses from "./component/DashboardComponent/teacherAssignedCourses";
+import SemesterResult from "./component/DashboardComponent/semesterResult";
+import CalculatedResults from "./component/DashboardComponent/viewCalcutedSemesterResult";
+import GetDeptControllerResult from "./component/DashboardComponent/CentralControllerResult";
+import ApprovedSemesterResults from "./component/DashboardComponent/centralControllerApprovedResult";
+import Results from "./component/DashboardComponent/resultPage";
+import MyMarksheet from "./component/DashboardComponent/myMarkSheet";
 
 function App() {
     return (
@@ -52,11 +66,24 @@ function App() {
                                 <Route path="teachers" element={<TeacherManagement />} />
                                 <Route path="teachers/add" element={<AddTeacher />} />
                                 <Route path="teachers/edit/:id" element={<EditTeacher />} />
+                                <Route path="course-assignments" element={<CourseAssignment />} />
+                                <Route path="course-assignments/add" element={<AddCourseAssignment />} />
+                                <Route path="course-assignments/edit/:id" element={<EditCourseAssignment />} />
+                                <Route path="users" element={<UserManagement />} />
+                                <Route path="roles" element={<RoleManagement />} />
+                                <Route path="enter-marks" element={<TeacherAssignedCourses />} />
+                                <Route path="semester-results" element={<SemesterResult />} />
+                                <Route path="calculated-results" element={<CalculatedResults />} />
+                                <Route path="central-controller-result" element={<GetDeptControllerResult />} />
+                                <Route path="approved-semester-results" element={<ApprovedSemesterResults />} />
+                                <Route path="results" element={<Results />} />
+                                <Route path="my-marksheet" element={<MyMarksheet />} />
                                 </Route>
                 </Routes>
             </main>
 
             <Footer />
+            <ToastContainer />
 
         </div>
     );

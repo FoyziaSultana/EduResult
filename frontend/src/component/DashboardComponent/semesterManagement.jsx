@@ -56,8 +56,6 @@ function SemesterManagement() {
 
             const result = await response.json();
 
-            console.log("Semester API Status:", response.status);
-            console.log("Semester API Response:", result);
 
             if (result.success) {
                 setSemesters(result.semesters);

@@ -1,3 +1,8 @@
+const UserModel = require("../models/userSchema");
+const roleModel = require("../models/roleModel");
+const bcrypt = require("bcrypt");
+const generatePassword = require("../passwordTools/generatePassword");
+const sendAccountEmail = require("../services/emailService");
 const TeacherModel = require("../models/teachersModel");
 const DepartmentModel = require("../models/departmentModel");
 const addTeacher = async (req, res) => {
@@ -8,7 +13,14 @@ const addTeacher = async (req, res) => {
         if (teachers.length === 0) {
             return res.status(400).json({ success: false, message: "No teacher information found" });
         }
+        const teacherRole = await roleModel.findOne({ roleName: "Teacher" });
 
+        if (!teacherRole) {
+            return res.status(404).json({
+                success: false,
+                message: "Teacher role not found"
+            });
+        }
         const addedTeachers = [];
 
         for (const teacher of teachers) {
@@ -39,7 +51,15 @@ const addTeacher = async (req, res) => {
                     message: "Please enter a valid department"
                 });
             }
+            
+            const temporaryPassword = generatePassword();
+            const hashedPassword = await bcrypt.hash(temporaryPassword, 10);
 
+            const newUser = new UserModel({
+                UserEmail: email.trim().toLowerCase(),
+                UserPassword: hashedPassword,
+                roles: [teacherRole._id]
+            });
 
             const newTeacher = new TeacherModel({
                 teacherId: teacherId.trim(),
@@ -51,7 +71,24 @@ const addTeacher = async (req, res) => {
             });
 
 
-            await newTeacher.save();
+                try {
+
+                await newUser.save();
+                await newTeacher.save();
+
+                await sendAccountEmail(email.trim().toLowerCase(), temporaryPassword);
+
+            }
+            catch (error) {
+
+                await TeacherModel.findByIdAndDelete(newTeacher._id);
+                await UserModel.findByIdAndDelete(newUser._id);
+
+                return res.status(500).json({
+                    success: false,
+                    message: "Email could not be sent."
+                });
+            }
 
             addedTeachers.push(newTeacher);
         }
@@ -63,8 +100,6 @@ const addTeacher = async (req, res) => {
 
     }
     catch (error) {
-        console.log(error);
-
         return res.status(500).json({ success: false, message: "Server error"});
     }
 };

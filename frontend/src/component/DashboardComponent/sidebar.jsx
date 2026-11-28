@@ -1,7 +1,7 @@
 
 import {
     LayoutDashboard, Users, GraduationCap, BookOpen, Building2, CalendarDays, ClipboardList, FileCheck,
-    FileText, ShieldCheck, KeyRound, LogOut
+    FileText, ShieldCheck, KeyRound, ClipboardCheck
 } from "lucide-react";
 
 import { useState, useEffect } from "react";
@@ -132,7 +132,7 @@ function Sidebar() {
 
                 {hasPermission("view_marksheet") && (
                     <NavLink
-                        to="/dashboard/marksheet"
+                        to="/dashboard/my-marksheet"
                         className={({ isActive }) =>
                             `sidebar-link ${isActive ? "active" : ""}`
                         }
@@ -155,10 +155,32 @@ function Sidebar() {
                     </NavLink>
                 )}
 
+                {hasPermission("process_semester_results") && (
+                    <NavLink to="/dashboard/semester-results" className={({ isActive }) =>
+                        `sidebar-link ${isActive ? "active" : ""}`
+                    }>
+                        <FileCheck size={18} />
+                        <span>Semester Results</span>
+                    </NavLink>
+                )}
 
-                <p className="menu-title management-title">
-                    ACADEMIC MANAGEMENT
-                </p>
+                {hasPermission("view_submitted_semester_results") && (
+                    <NavLink to="/dashboard/central-controller-result" className={({ isActive }) =>
+                        `sidebar-link ${isActive ? "active" : ""}`
+                    }>
+                        <FileCheck size={19} />
+                        <span>Submitted Results</span>
+                    </NavLink>
+                )}
+
+                {hasPermission("view_approved_semester_results") && (
+                    <NavLink to="/dashboard/approved-semester-results" className={({ isActive }) =>
+                        `sidebar-link ${isActive ? "active" : ""}`
+                    }>
+                        <ClipboardCheck size={19} />
+                        <span>Approved Results</span>
+                    </NavLink>
+                )}
 
 
                 {hasPermission("manage_students") && (
@@ -212,6 +234,18 @@ function Sidebar() {
                     </NavLink>
                 )}
 
+                {hasPermission("view_course_assignment") && (
+                    <NavLink
+                        to="/dashboard/course-assignments"
+                        className={({ isActive }) =>
+                            `sidebar-link ${isActive ? "active" : ""}`
+                        }
+                    >
+                        <ClipboardList size={19} />
+                        <span>Course Assignment</span>
+                    </NavLink>
+                )}
+
 
                 {hasPermission("manage_semesters") && (
                     <NavLink
@@ -225,10 +259,6 @@ function Sidebar() {
                     </NavLink>
                 )}
 
-
-                <p className="menu-title management-title">
-                    ACCESS MANAGEMENT
-                </p>
 
 
                 {hasPermission("view_users") && (
@@ -268,18 +298,6 @@ function Sidebar() {
                         <span>Permissions</span>
                     </NavLink>
                 )}
-
-            </div>
-
-
-            <div className="sidebar-bottom">
-                <button
-                    className="logout-btn"
-                    onClick={handleLogout}
-                >
-                    <LogOut size={19} />
-                    <span>Logout</span>
-                </button>
 
             </div>
 

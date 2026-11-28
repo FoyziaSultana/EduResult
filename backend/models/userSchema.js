@@ -14,6 +14,11 @@ const UserSchema = new Schema({
         type: mongoose.Schema.ObjectId,
         ref: "Roles"
     }],
+    department: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "Department",
+        default: null
+    },
     createdAt: {
         type: Date,
         default: Date.now
@@ -24,4 +29,5 @@ const UserSchema = new Schema({
     }
 });
 const UserModel = mongoose.model("users", UserSchema);
+
 module.exports = UserModel;

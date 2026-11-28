@@ -4,7 +4,7 @@ require("./config/dbconnect");
 
 module.exports = app;  */
 
-
+require("dotenv").config();
 const app = require ("./app");
 const config = require ("./config/serverport");
 const PORT = config.app.port;

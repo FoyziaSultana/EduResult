@@ -43,6 +43,7 @@ function Login() {
                 }, 1000)
             }
             else if (error) {
+                console.log(error);
                 handleError("Invalid email or password.");
             }
             else if (!success) {

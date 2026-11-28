@@ -30,5 +30,23 @@ const createPermission = async (req, res) => {
         });
     }
 }
+const getAllPermissions = async (req, res) => {
+    try {
+        const permissions = await permissionModel.find();
 
-module.exports = { createPermission };
+        res.status(200).json({
+            success: true,
+            permissions
+        });
+
+    } catch (error) {
+        console.log(error);
+
+        res.status(500).json({
+            message: "Server error",
+            success: false
+        });
+    }
+};
+
+module.exports = { createPermission, getAllPermissions};

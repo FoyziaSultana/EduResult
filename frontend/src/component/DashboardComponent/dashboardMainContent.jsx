@@ -10,11 +10,6 @@ function DashboardMainContent() {
 
             <div className="welcome-section">
                 <h1>Welcome to EduResult</h1>
-
-                <p>
-                    Manage students, courses, and academic results
-                    from one place.
-                </p>
             </div>
 
             <div className="stats-grid">

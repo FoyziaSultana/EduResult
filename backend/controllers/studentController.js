@@ -1,6 +1,11 @@
 const StudentModel = require("../models/studentModel");
 const DepartmentModel = require("../models/departmentModel");
 const SemesterModel = require("../models/semesterModel");
+const roleModel = require("../models/roleModel");
+const UserModel = require("../models/userSchema");
+const bcrypt = require("bcrypt");
+const generatePassword = require("../passwordTools/generatePassword");
+const sendAccountEmail = require("../services/emailService");
 
 const addStudent = async (req, res) => {
     try {
@@ -8,6 +13,14 @@ const addStudent = async (req, res) => {
 
         if (students.length === 0) {
             return res.status(400).json({ success: false, message: "No student information found" });
+        }
+        const studentRole = await roleModel.findOne({ roleName: "Student" });
+
+        if (!studentRole) {
+            return res.status(404).json({
+                success: false,
+                message: "Student role not found"
+            });
         }
 
         const addedStudents = [];
@@ -50,6 +63,14 @@ const addStudent = async (req, res) => {
                     message: "First semester (1-1) not found "
                 });
             }
+            const temporaryPassword = generatePassword();
+            const hashedPassword = await bcrypt.hash(temporaryPassword, 10);
+
+            const newUser = new UserModel({
+                UserEmail: email,
+                UserPassword: hashedPassword,
+                roles: [studentRole._id]
+            });
 
             const newStudent = new StudentModel({
                 studentId: studentId,
@@ -60,13 +81,26 @@ const addStudent = async (req, res) => {
                 currentSemester: firstSemester._id,
                 session: session
             });
-
+            await newUser.save();
             await newStudent.save();
+            try {
+                await sendAccountEmail(email.trim().toLowerCase(), temporaryPassword);
+            }
+            catch (emailError) {
+                await StudentModel.findByIdAndDelete(newStudent._id);
+                await UserModel.findByIdAndDelete(newUser._id);
+
+                return res.status(500).json({
+                    success: false,
+                    message: "Email could not be sent. Student creation failed!"
+                });
+            }
             addedStudents.push(newStudent);
         }
         return res.status(201).json({ success: true, message: "Student added successfully!", student: addedStudents });
 
     } catch (error) {
+        console.log(error);
         return res.status(500).json({ success: false, message: "Server error" });
     }
 };

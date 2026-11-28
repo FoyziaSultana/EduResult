@@ -2,6 +2,10 @@
 const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
 const UserModel = require("../models/userSchema");
+const roleModel = require("../models/roleModel");
+const generatePassword = require("../passwordTools/generatePassword");
+const sendAccountEmail = require("../services/emailService");
+const DepartmentModel = require("../models/departmentModel");
 
 
 const signUp = async (req, res) => {
@@ -64,4 +68,76 @@ const login = async (req, res) => {
 }
 
 
-module.exports = { signUp, login }
+
+const createUser = async (req, res) => {
+    try {
+        const { UserEmail, roles, department } = req.body;
+
+        if (!UserEmail || !roles || roles.length === 0) {
+            return res.status(400).json({ message: "Please fillup all information", success: false });
+        }
+
+        const email = UserEmail.trim().toLowerCase();
+
+        const existingUser = await UserModel.findOne({ UserEmail: email });
+
+        if (existingUser) {
+            return res.status(409).json({ message: "User already exists.", success: false });
+        }
+
+        const selectedRoles = [...new Set(roles)];
+
+        const roleData = await roleModel.find({ _id: { $in: selectedRoles } });
+
+        if (roleData.length !== selectedRoles.length) {
+            return res.status(400).json({ message: "Invalid Role", success: false });
+        }
+
+        if (department) {
+            const departmentData = await DepartmentModel.findById(department);
+
+            if (!departmentData) {
+                return res.status(400).json({ message: "Invalid Department", success: false });
+            }
+        }
+
+        const temporaryPassword = generatePassword();
+        const hashedPassword = await bcrypt.hash(temporaryPassword, 10);
+
+        const newUser = new UserModel({
+            UserEmail: email,
+            UserPassword: hashedPassword,
+            roles: selectedRoles,
+            department: department || null
+        });
+
+        await newUser.save();
+
+        try {
+            await sendAccountEmail(email, temporaryPassword);
+        }
+        catch (emailError) {
+            console.log("Email Error:", emailError);
+            await UserModel.findByIdAndDelete(newUser._id);
+
+            return res.status(500).json({
+                message: "Email could not be sent. Account creation failed",
+                success: false
+            });
+        }
+
+        res.status(201).json({
+            message: "User created and email sent successfully",
+            success: true
+        });
+
+    }
+    catch (error) {
+
+        res.status(500).json({ message: "Server error", success: false });
+    }
+};
+
+
+
+module.exports = { signUp, login, createUser }
