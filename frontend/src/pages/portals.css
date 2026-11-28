@@ -1,0 +1,96 @@
+
+.portals-page {
+    padding: 100px 60px 8%;
+    min-height: 80vh;
+    background-color: #fafafa;
+}
+
+.portals-header {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.portals-header h1 {
+    font-size: 36px;
+    color: #1e293b;
+    margin-bottom: 15px;
+}
+
+.portals-header p {
+    color: #64748b;
+    font-size: 16px;
+}
+
+.portals-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.portal-card {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 30px;
+    transition: 0.3s;
+}
+
+.portal-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.portal-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    margin-bottom: 20px;
+}
+
+.student-icon {
+    background: #e0f2fe;
+    color: #0284c7;
+}
+
+.teacher-icon {
+    background: #dcfce7;
+    color: #16a34a;
+}
+
+.controller-icon {
+    background: #fef3c7;
+    color: #d97706;
+}
+
+.central-icon {
+    background: #ede9fe;
+    color: #7c3aed;
+}
+
+.portal-card h2 {
+    color: #1e293b;
+    margin-bottom: 12px;
+}
+
+.portal-card p {
+    color: #64748b;
+    line-height: 1.7;
+}
+
+@media (max-width: 768px) {
+    .portals-container {
+        grid-template-columns: 1fr;
+    }
+
+    .portals-page {
+        padding: 40px 5%;
+    }
+
+    .portals-header h1 {
+        font-size: 28px;
+    }
+}

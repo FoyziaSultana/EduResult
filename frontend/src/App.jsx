@@ -36,6 +36,8 @@ import GetDeptControllerResult from "./component/DashboardComponent/CentralContr
 import ApprovedSemesterResults from "./component/DashboardComponent/centralControllerApprovedResult";
 import Results from "./component/DashboardComponent/resultPage";
 import MyMarksheet from "./component/DashboardComponent/myMarkSheet";
+import Portals from "./pages/portals";
+import Features from "./pages/features";
 
 function App() {
     return (
@@ -79,6 +81,8 @@ function App() {
                                 <Route path="results" element={<Results />} />
                                 <Route path="my-marksheet" element={<MyMarksheet />} />
                                 </Route>
+                                <Route path="/portal" element={<Portals />} />
+                                <Route path="/features" element={<Features />} />
                 </Routes>
             </main>
 
