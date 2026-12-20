@@ -4,7 +4,7 @@ const router = express.Router();
 
 const authMiddleware = require("../middleware/authMiddleware");
 const permissionMiddleware = require("../middleware/permissionMiddlewareForaccess");
-const { getMySemesters, getSemesterMarks, createSemesterResult, getCalculatedResults, submitSemesterResult, getDeptControllerResult, approveSemesterResult, getApprovedResults, publishSemesterResult, getStudentResults, getMyMarksheet } = require("../controllers/semesterResultController");
+const { getMySemesters, getSemesterMarks, createSemesterResult, getCalculatedResults, submitSemesterResult, getDeptControllerResult, approveSemesterResult, getApprovedResults, publishSemesterResult, getStudentResults, getMyMarksheet, getStudentAcademicSummary } = require("../controllers/semesterResultController");
 
 router.get("/my-semesters", authMiddleware, permissionMiddleware("process_semester_results"), getMySemesters);
 
@@ -27,5 +27,6 @@ router.put("/publish/:semesterId", authMiddleware, permissionMiddleware("publish
 router.get( "/student-results", authMiddleware, getStudentResults);
 
 router.get("/my-marksheet", authMiddleware, getMyMarksheet);
+router.get( "/student-academic-summary", authMiddleware, getStudentAcademicSummary );
 
 module.exports = router;

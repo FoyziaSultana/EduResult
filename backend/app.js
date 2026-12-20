@@ -30,6 +30,7 @@ const teacherRouter = require("./routes/teachersRouter");
 const courseAssignmentRouter = require("./routes/courseAssignmentRouter");
 const marksRoute = require("./routes/marksRouter");
 const semesterResultRoute = require("./routes/semesterResultRouter");
+const studentPromotionRoute = require("./routes/studentPromotionRoute");
 
 app.use("/auth", AuthRouter);
 app.use('/permission', permissionRoute);
@@ -44,6 +45,7 @@ app.use('/teacher', teacherRouter);
 app.use("/courseAssignment", courseAssignmentRouter);
 app.use("/marks", marksRoute);
 app.use("/semesterResult", semesterResultRoute);
+app.use("/studentPromotion", studentPromotionRoute);
 
 app.get("/", (req, res) => {
     res.status(200).json({

@@ -23,6 +23,20 @@ const MyMarksheet = () => {
 
             if (data.success) {
                 setResults(data.results);
+
+                if (data.results.length > 0) {
+                    const firstSemester = data.results.find(
+                        (item) =>
+                            item.semester?.year === 1 &&
+                            item.semester?.term === 1
+                    );
+
+                    if (firstSemester) {
+                        setSemester(firstSemester.semester._id);
+                    } else {
+                        setSemester(data.results[0].semester?._id || "");
+                    }
+                }
             } else {
                 handleError(data.message);
             }

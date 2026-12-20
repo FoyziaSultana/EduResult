@@ -85,7 +85,7 @@ const addPermissionToRole = async (req, res) => {
 
     }
     catch (error) {
-            console.log(error);
+        console.log(error);
         res.status(500).json({
             message: "Server error",
             success: false
@@ -218,4 +218,4 @@ const deleteRole = async (req, res) => {
 };
 
 
-module.exports = { createRole,  addPermissionToRole, getAllRoles, updateRole, deleteRole };
+module.exports = { createRole, addPermissionToRole, getAllRoles, updateRole, deleteRole };

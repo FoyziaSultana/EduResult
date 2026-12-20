@@ -39,6 +39,8 @@ import MyMarksheet from "./component/DashboardComponent/myMarkSheet";
 import PermissionManagement from "./component/DashboardComponent/permissionManagement";
 import Portals from "./pages/portals";
 import Features from "./pages/features";
+import StudentPromotion from "./component/DashboardComponent/studentPromotion";
+import StudentDashboard from "./component/DashboardComponent/studentDashboard";
 
 function App() {
     return (
@@ -54,6 +56,7 @@ function App() {
 
                     <Route path="/dashboard" element={<ProtectedRoute> <Dashboard /> </ProtectedRoute>}>
                                 <Route index element={<DashboardMainContent />} />
+                                <Route path="student-dashboard" element={<StudentDashboard />} />
                                 <Route path="departments" element={<DepartmentManagement />}/>
                                 <Route path="departments/add" element={<AddDepartment />}/>
                                 <Route path="departments/edit/:id" element={<EditDepartment />}/>
@@ -82,6 +85,7 @@ function App() {
                                 <Route path="results" element={<Results />} />
                                 <Route path="my-marksheet" element={<MyMarksheet />} />
                                 <Route path="permissions" element={<PermissionManagement />} />
+                                <Route path="student-promotion" element={<StudentPromotion />} />
                                 </Route>
                                 <Route path="/portal" element={<Portals />} />
                                 <Route path="/features" element={<Features />} />

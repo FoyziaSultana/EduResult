@@ -93,6 +93,12 @@ function Navbar() {
                         </Link>
                     )}
 
+                    {loggedIn && permissions.includes("view_student_dashboard") && (
+                        <Link to="/dashboard/student-dashboard" className="dashboard-btn">
+                            Dashboard
+                        </Link>
+                    )}
+
                 </nav>
 
 

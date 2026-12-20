@@ -281,9 +281,15 @@ const RoleManagement = () => {
                                                 setEditingRole(role);
                                                 setRoleName(role.roleName);
                                                 setDescription(role.description || "");
-                                                setSelectedPermissions(role.permissions.map((permission) =>
-                                                    typeof permission === "string" ? permission : permission._id
-                                                ));
+                                                setSelectedPermissions(
+                                                    role.permissions
+                                                        .map((permission) =>
+                                                            typeof permission === "string" ? permission : permission._id
+                                                        )
+                                                        .filter((id) =>
+                                                            permissions.some((permission) => permission._id === id)
+                                                        )
+                                                );
                                                 setShowForm(true);
                                             }}>
                                                 Edit

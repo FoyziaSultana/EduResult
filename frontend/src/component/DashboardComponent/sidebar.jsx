@@ -116,6 +116,18 @@ function Sidebar() {
                     </NavLink>
                 )}
 
+                {hasPermission("view_student_dashboard") && (
+                    <NavLink
+                        to="/dashboard/student-dashboard"
+                        className={({ isActive }) =>
+                            `sidebar-link ${isActive ? "active" : ""}`
+                        }
+                    >
+                        <LayoutDashboard size={19} />
+                        <span>Dashboard</span>
+                    </NavLink>
+                )}
+
 
                 {hasPermission("view_results") && (
                     <NavLink
@@ -179,6 +191,15 @@ function Sidebar() {
                     }>
                         <ClipboardCheck size={19} />
                         <span>Approved Results</span>
+                    </NavLink>
+                )}
+
+                {hasPermission("promote_students") && (
+                    <NavLink to="/dashboard/student-promotion" className={({ isActive }) =>
+                        `sidebar-link ${isActive ? "active" : ""}`
+                    }>
+                        <GraduationCap size={19} />
+                        <span>Student Promotion</span>
                     </NavLink>
                 )}
 
