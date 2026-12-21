@@ -31,10 +31,8 @@ function Hero() {
 
                     <div className="hero-buttons">
 
-                        <Link to="/login"
-                            className="hero-primary-btn"
-                        >
-                            Access Your Result Portal
+                        <Link to="/features" className="hero-primary-btn" >
+                            Explore EduResult Platform
                         </Link>
 
                     </div>

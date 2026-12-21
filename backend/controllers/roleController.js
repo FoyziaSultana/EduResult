@@ -188,6 +188,9 @@ const deleteRole = async (req, res) => {
                 success: false
             });
         }
+        if (role.roleName === "Admin") {
+            return res.status(403).json({ message: "Admin role cannot be deleted", success: false });
+        }
 
         const assignedUser = await userModel.findOne({
             roles: roleId

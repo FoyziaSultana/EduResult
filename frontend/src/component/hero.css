@@ -225,3 +225,29 @@
 
 }
 
+.hero-decoration {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 35px;
+}
+
+.hero-decoration span {
+    height: 5px;
+    border-radius: 10px;
+    background: linear-gradient(to right, #6a74ca, #a78bfa);
+}
+
+.hero-decoration span:nth-child(1) {
+    width: 45px;
+}
+
+.hero-decoration span:nth-child(2) {
+    width: 15px;
+    opacity: 0.6;
+}
+
+.hero-decoration span:nth-child(3) {
+    width: 7px;
+    opacity: 0.3;
+}

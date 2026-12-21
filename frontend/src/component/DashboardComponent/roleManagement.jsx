@@ -297,7 +297,7 @@ const RoleManagement = () => {
                                         )}
 
                                         {hasPermission("delete_role") && (
-                                            <button className="role-delete-btn" onClick={() => handleDeleteRole(role._id)}>
+                                            <button className="role-delete-btn" onClick={() => handleDeleteRole(role._id)}  disabled={role.roleName === "Admin"} >
                                                 Delete
                                             </button>
                                         )}
