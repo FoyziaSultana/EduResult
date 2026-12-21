@@ -41,6 +41,10 @@ import Portals from "./pages/portals";
 import Features from "./pages/features";
 import StudentPromotion from "./component/DashboardComponent/studentPromotion";
 import StudentDashboard from "./component/DashboardComponent/studentDashboard";
+import PrivacyPolicy from "./pages/privacyPolicy";
+import TermsOfService from "./pages/termOfServices";
+import GradingScalePolicy from "./pages/gradingScalePolicy";
+import CGPACalculationRules from "./pages/CGPACalculationRules";
 
 function App() {
     return (
@@ -53,6 +57,10 @@ function App() {
                     <Route path="/" element={<Home />} />
                     <Route path="/signup" element={<Signup />} />
                     <Route path="/login" element={<Login />} />
+                    <Route path="/privacy" element={<PrivacyPolicy />} />
+                    <Route path="/terms" element={<TermsOfService />} />
+                    <Route path="/grading" element={<GradingScalePolicy />} />
+                    <Route path="/cgpa" element={<CGPACalculationRules />} />
 
                     <Route path="/dashboard" element={<ProtectedRoute> <Dashboard /> </ProtectedRoute>}>
                                 <Route index element={<DashboardMainContent />} />

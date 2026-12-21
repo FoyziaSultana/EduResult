@@ -1,0 +1,134 @@
+
+.grading-page {
+    background: #f8fafc;
+    min-height: 100vh;
+    padding: 100px 20px 50px;
+}
+
+.grading-container {
+    max-width: 1000px;
+    margin: auto;
+    background: #ffffff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+}
+
+.grading-header {
+    background: #172b85;
+    color: #ffffff;
+    padding: 40px;
+    text-align: center;
+}
+
+.grading-header h1 {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.grading-header p {
+    color: #cbd5e1;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.grading-header span {
+    display: block;
+    color: #94a3b8;
+    font-size: 12px;
+    margin-top: 15px;
+}
+
+.grading-content {
+    padding: 35px 40px;
+}
+
+.grading-content section {
+    margin-bottom: 30px;
+}
+
+.grading-content h2 {
+    color: #0f172a;
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.grading-content p {
+    color: #475569;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 12px;
+}
+
+.grading-content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.grading-content th,
+.grading-content td {
+    border: 1px solid #e2e8f0;
+    padding: 12px 15px;
+    text-align: left;
+}
+
+.grading-content th {
+    background: #f1f5f9;
+    color: #0f172a;
+    font-weight: 600;
+}
+
+.grading-content td {
+    color: #475569;
+}
+
+.grading-content tbody tr:hover {
+    background: #f8fafc;
+}
+
+.grading-footer {
+    border-top: 1px solid #e2e8f0;
+    padding-top: 25px;
+    text-align: center;
+    margin-top: 35px;
+}
+
+.grading-footer h3 {
+    color: #0891b2;
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.grading-footer p {
+    color: #64748b;
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+    .grading-page {
+        padding: 90px 12px 30px;
+    }
+
+    .grading-header {
+        padding: 30px 20px;
+    }
+
+    .grading-header h1 {
+        font-size: 24px;
+    }
+
+    .grading-content {
+        padding: 25px 18px;
+    }
+
+    .grading-content table {
+        font-size: 12px;
+    }
+
+    .grading-content th,
+    .grading-content td {
+        padding: 9px 8px;
+    }
+}

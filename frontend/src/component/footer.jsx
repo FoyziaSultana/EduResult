@@ -1,7 +1,13 @@
 
+import { Link, useLocation } from "react-router-dom";
 import "./footer.css";
 
 function Footer() {
+
+    const location = useLocation();
+
+    const activePortal = new URLSearchParams(location.search).get("portal");
+
     return (
         <footer className="footer">
 
@@ -11,7 +17,7 @@ function Footer() {
 
                     <div className="footer-logo">
                         <div className="footer-logo-icon">
-                            <i className="fa-solid fa-graduation-cap"></i> 
+                            <i className="fa-solid fa-graduation-cap"></i>
                         </div>
 
                         <span>EduResult</span>
@@ -26,30 +32,28 @@ function Footer() {
                 </div>
 
 
-
                 <div className="footer-column">
 
                     <h4>Portals</h4>
 
                     <ul>
                         <li>
-                            <a href="/student-login">
+                            <Link to="/login?portal=student" className={activePortal === "student" ? "active" : ""} >
                                 Student Login
-                            </a>
+                            </Link>
                         </li>
 
                         <li>
-                            <a href="/faculty">
+                            <Link to="/login?portal=faculty" className={activePortal === "faculty" ? "active" : ""} >
                                 Faculty Grade Portal
-                            </a>
+                            </Link>
                         </li>
 
                         <li>
-                            <a href="/admin">
+                            <Link to="/login?portal=admin" className={activePortal === "admin" ? "active" : ""}>
                                 Controller Admin
-                            </a>
+                            </Link>
                         </li>
-
                     </ul>
 
                 </div>
@@ -61,27 +65,19 @@ function Footer() {
 
                     <ul>
                         <li>
-                            <a href="/grading">
+                            <Link to="/grading" className={location.pathname === "/grading" ? "active" : ""} >
                                 Grading Scale Policy
-                            </a>
+                            </Link>
                         </li>
 
                         <li>
-                            <a href="/cgpa">
+                            <Link to="/cgpa" className={location.pathname === "/cgpa" ? "active" : ""} >
                                 CGPA Calculation Rules
-                            </a>
+                            </Link>
                         </li>
-
-                        <li>
-                            <a href="/transcript">
-                                Transcript Application
-                            </a>
-                        </li>
-
                     </ul>
 
                 </div>
-
 
 
                 <div className="footer-column">
@@ -90,23 +86,16 @@ function Footer() {
 
                     <ul>
                         <li>
-                            <a href="/status">
-                                System Status
-                            </a>
-                        </li>
-
-                        <li>
-                            <a href="/privacy">
+                            <Link to="/privacy" className={location.pathname === "/privacy" ? "active" : ""}>
                                 Privacy Policy
-                            </a>
+                            </Link>
                         </li>
 
                         <li>
-                            <a href="/terms">
+                            <Link to="/terms" className={location.pathname === "/terms" ? "active" : ""}>
                                 Terms of Service
-                            </a>
+                            </Link>
                         </li>
-
                     </ul>
 
                 </div>
@@ -114,17 +103,13 @@ function Footer() {
             </div>
 
 
-
-
             <div className="footer-bottom">
 
                 <div className="footer-bottom-container">
 
                     <p>
-                        © 2026 EduResult Management System.
-                        All rights reserved.
+                        © 2026 EduResult Management System. All rights reserved.
                     </p>
-
 
                 </div>
 
@@ -135,4 +120,3 @@ function Footer() {
 }
 
 export default Footer;
-

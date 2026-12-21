@@ -78,9 +78,6 @@ function Login() {
 
                 <button type="submit">Login</button>
 
-                <span>Don't have an account?</span>
-
-                <Link to="/signup" >Signup</Link>
             </form>
 
             <ToastContainer />

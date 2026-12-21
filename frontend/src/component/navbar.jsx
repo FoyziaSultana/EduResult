@@ -8,7 +8,6 @@ function Navbar() {
     const [loggedIn, setLoggedIn] = useState(false);
 
     useEffect(() => {
-        console.log("Navbar useEffect is running");
 
         const checkLogin = async () => {
             const token = localStorage.getItem("token");
@@ -32,16 +31,12 @@ function Navbar() {
 
                 const data = await response.json();
 
-                console.log("Permission API Status:", response.status);
-                console.log("Permission API Response:", data);
-
                 if (response.ok && data.success) {
                     setPermissions(data.permissions || []);
                 } else {
                     setPermissions([]);
                 }
             } catch (error) {
-                console.error("Permission API Error:", error);
             }
         };
 
@@ -76,28 +71,35 @@ function Navbar() {
 
 
                 <nav className="navbar-menu">
-                    <a href="/" >
+                    <Link to="/" className={location.pathname === "/" ? "active" : ""} >
                         Home
-                    </a>
+                    </Link>
 
-                    <a href="/features">
+                    <Link to="/features" className={location.pathname === "/features" ? "active" : ""} >
                         Features
-                    </a>
+                    </Link>
 
-                    <a href="/portal">
+                    <Link to="/portal" className={location.pathname === "/portal" ? "active" : ""} >
                         Portals
-                    </a>
-                    {loggedIn && permissions.includes("view_dashboard") && (
-                        <Link to="/dashboard" className="dashboard-btn">
-                            Dashboard
-                        </Link>
-                    )}
+                    </Link>
 
-                    {loggedIn && permissions.includes("view_student_dashboard") && (
-                        <Link to="/dashboard/student-dashboard" className="dashboard-btn">
-                            Dashboard
-                        </Link>
-                    )}
+                    {loggedIn && permissions.includes("view_dashboard") && (
+    <Link
+        to="/dashboard"
+        className={location.pathname === "/dashboard" ? "dashboard-btn active" : "dashboard-btn"}
+    >
+        Dashboard
+    </Link>
+)}
+
+{loggedIn && permissions.includes("view_student_dashboard") && (
+    <Link
+        to="/dashboard/student-dashboard"
+        className={location.pathname === "/dashboard/student-dashboard" ? "dashboard-btn active" : "dashboard-btn"}
+    >
+        Dashboard
+    </Link>
+)}
 
                 </nav>
 
